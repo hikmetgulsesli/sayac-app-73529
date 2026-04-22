@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sayac - The Kinetic Monolith</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@400;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#494bd6",
+                        "tertiary-fixed": "#ffdcc5",
+                        "surface-container-low": "#eff3fe",
+                        "on-primary": "#ffffff",
+                        "tertiary-container": "#b55d00",
+                        "on-secondary-fixed-variant": "#5516be",
+                        "surface-container-high": "#e4e8f3",
+                        "surface-dim": "#d6dae5",
+                        "outline": "#767586",
+                        "on-error": "#ffffff",
+                        "on-primary-container": "#fffbff",
+                        "secondary-fixed": "#e9ddff",
+                        "on-secondary": "#ffffff",
+                        "on-background": "#171c23",
+                        "secondary": "#6b38d4",
+                        "on-secondary-container": "#fffbff",
+                        "error": "#ba1a1a",
+                        "surface-variant": "#dee2ed",
+                        "primary-fixed": "#e1e0ff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#301400",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "surface-container": "#eaeef9",
+                        "primary": "#4648d4",
+                        "on-tertiary-fixed-variant": "#703700",
+                        "tertiary": "#904900",
+                        "on-error-container": "#93000a",
+                        "background": "#f8f9ff",
+                        "on-surface-variant": "#464554",
+                        "secondary-container": "#8455ef",
+                        "surface": "#f8f9ff",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed": "#23005c",
+                        "outline-variant": "#c7c4d7",
+                        "on-surface": "#171c23",
+                        "inverse-on-surface": "#edf1fc",
+                        "on-primary-fixed-variant": "#2f2ebe",
+                        "inverse-surface": "#2c3139",
+                        "secondary-fixed-dim": "#d0bcff",
+                        "tertiary-fixed-dim": "#ffb783",
+                        "on-primary-fixed": "#07006c",
+                        "primary-container": "#6063ee",
+                        "on-tertiary-container": "#fffbff",
+                        "inverse-primary": "#c0c1ff",
+                        "on-tertiary": "#ffffff",
+                        "surface-bright": "#f8f9ff",
+                        "surface-container-highest": "#dee2ed"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {},
+                    "fontFamily": {
+                        "headline": ["Space Grotesk"],
+                        "display": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    "fontSize": {}
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body h-screen w-full overflow-hidden flex flex-col md:flex-row selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar (Mobile Only) -->
+<nav class="flex md:hidden justify-between items-center w-full top-0 px-6 py-4 max-w-7xl mx-auto bg-transparent z-30 relative">
+<div class="text-2xl font-bold tracking-tighter text-primary font-headline">
+            Sayac
+        </div>
+<div class="flex items-center gap-4 text-primary">
+<button class="w-12 h-12 flex items-center justify-center rounded-full bg-surface/40 backdrop-blur-[12px] hover:bg-surface/60 shadow-[0_4px_40px_-4px_rgba(23,28,35,0.06)] scale-95 duration-200 ease-in-out">
+<span class="material-symbols-outlined" data-icon="light_mode">light_mode</span>
+</button>
+<button class="w-12 h-12 flex items-center justify-center rounded-full bg-surface/40 backdrop-blur-[12px] hover:bg-surface/60 shadow-[0_4px_40px_-4px_rgba(23,28,35,0.06)] scale-95 duration-200 ease-in-out text-primary font-bold">
+<span class="material-symbols-outlined" data-icon="history" data-weight="fill" style="font-variation-settings: 'FILL' 1;">history</span>
+</button>
+</div>
+</nav>
+<!-- SideNavBar (Desktop Only) -->
+<aside class="hidden md:flex flex-col w-64 fixed left-0 top-0 h-full p-6 bg-surface-container rounded-r-xl shadow-xl dark:shadow-none z-30">
+<div class="hidden text-2xl font-headline font-bold mb-12 text-primary">
+            Sayac Counter
+            <span class="block text-sm font-body font-normal text-on-surface-variant mt-1">The Kinetic Monolith</span>
+</div>
+<div class="flex-1 flex flex-col gap-3 mt-12">
+<!-- Active Tab: Counter -->
+<button class="flex items-center gap-4 px-5 py-4 w-full bg-primary text-white rounded-xl shadow-lg scale-105 duration-300 font-label font-medium text-left">
+<span class="material-symbols-outlined" data-icon="add_circle" data-weight="fill" style="font-variation-settings: 'FILL' 1;">add_circle</span>
+<span class="flex-1">Counter</span>
+</button>
+<!-- Inactive Tab: History (Used to toggle the sidebar, but we are on Counter view conceptually with history open) -->
+<button class="flex items-center gap-4 px-5 py-4 w-full text-on-surface-variant hover:translate-x-1 transition-transform font-label font-medium text-left">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="flex-1">History</span>
+</button>
+</div>
+<!-- Bottom Controls -->
+<div class="mt-auto flex justify-center pb-4">
+<button class="w-14 h-14 flex items-center justify-center rounded-full bg-surface-container-lowest/50 backdrop-blur-[12px] hover:bg-surface-container-lowest transition-colors text-on-surface-variant shadow-[0_4px_40px_-4px_rgba(23,28,35,0.06)] hover:translate-x-1">
+<span class="material-symbols-outlined" data-icon="light_mode">light_mode</span>
+</button>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<main class="flex-1 flex flex-col md:flex-row md:ml-64 relative h-full z-10 w-full overflow-hidden">
+<!-- Canvas: The Kinetic Monolith (Counter) -->
+<section class="flex-1 flex flex-col items-center justify-center relative p-6 md:p-12 min-h-[512px]">
+<!-- Glassmorphic Reset Button -->
+<div class="absolute top-6 md:top-12 left-6 md:left-12">
+<button class="w-14 h-14 flex items-center justify-center rounded-full bg-surface/60 backdrop-blur-[12px] text-on-surface-variant hover:bg-surface transition-colors shadow-[0_4px_40px_-4px_rgba(23,28,35,0.06)] group">
+<span class="material-symbols-outlined group-hover:-rotate-90 transition-transform duration-500 ease-out" data-icon="refresh">refresh</span>
+</button>
+</div>
+<!-- The Monolith Number -->
+<div class="relative z-10 mb-16 flex items-center justify-center min-h-[250px]">
+<h1 class="text-[9rem] md:text-[14rem] font-headline font-bold text-primary leading-none tracking-tighter select-none" style="text-shadow: 0 20px 60px rgba(70, 72, 212, 0.15);">
+                    0
+                </h1>
+</div>
+<!-- Orbiting Controls -->
+<div class="flex items-end gap-6 md:gap-10 relative z-20">
+<!-- Minus Button (Secondary Asymmetric) -->
+<button class="w-16 h-16 md:w-20 md:h-20 rounded-xl bg-secondary-container text-on-secondary-container flex items-center justify-center shadow-[0_4px_40px_-4px_rgba(23,28,35,0.06)] hover:scale-105 active:scale-95 transition-transform duration-200 ease-out">
+<span class="material-symbols-outlined text-3xl" data-icon="remove">remove</span>
+</button>
+<!-- Plus Button (Primary Massive Anchor) -->
+<button class="w-24 h-24 md:w-32 md:h-32 rounded-xl bg-gradient-to-br from-primary to-primary-container text-on-primary flex items-center justify-center shadow-[0_20px_40px_-10px_rgba(70,72,212,0.4)] hover:scale-105 active:scale-95 transition-transform duration-200 ease-out mb-4 md:mb-8">
+<span class="material-symbols-outlined text-5xl md:text-6xl" data-icon="add" data-weight="fill" style="font-variation-settings: 'FILL' 1;">add</span>
+</button>
+</div>
+</section>
+<!-- Right Sidebar: History Panel (Empty State) -->
+<aside class="w-full md:w-[420px] h-[512px] md:h-full bg-surface-container-lowest flex flex-col p-8 md:p-10 rounded-t-xl md:rounded-t-none md:rounded-l-xl shadow-[-20px_0_60px_-15px_rgba(23,28,35,0.05)] z-20 relative transform transition-transform duration-500 ease-out">
+<header class="flex items-center justify-between mb-12">
+<h2 class="text-3xl font-headline font-bold text-on-surface tracking-tight">
+                    İşlem Geçmişi
+                </h2>
+<!-- Close/Hide icon for mobile context -->
+<button class="md:hidden w-10 h-10 flex items-center justify-center rounded-full bg-surface-container-high text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</header>
+<!-- Empty State Content -->
+<div class="flex-1 flex flex-col items-center justify-center text-center px-4 -mt-10">
+<!-- Illustration Concept (Abstract Kinetic Shapes + Icon) -->
+<div class="relative w-48 h-48 mb-8 flex items-center justify-center">
+<!-- Decorative background blur blobs -->
+<div class="absolute inset-0 bg-primary-fixed/30 rounded-full blur-2xl"></div>
+<div class="absolute w-32 h-32 bg-surface-container-highest rounded-[2rem] rotate-12 shadow-[0_4px_40px_-4px_rgba(23,28,35,0.06)]"></div>
+<div class="absolute w-32 h-32 bg-surface-container-high rounded-full -rotate-12 translate-x-4 -translate-y-4"></div>
+<!-- Core Empty State Icon -->
+<div class="relative z-10 w-24 h-24 bg-surface-container-lowest rounded-xl flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined text-6xl text-on-surface-variant/40" data-icon="history_toggle_off" style="font-variation-settings: 'wght' 200;">history_toggle_off</span>
+</div>
+</div>
+<!-- Empty State Typography -->
+<p class="text-xl font-body font-medium text-on-surface mb-3">
+                    Henüz işlem yapılmadı.
+                </p>
+<p class="text-base font-body text-on-surface-variant max-w-[280px] leading-relaxed">
+                    Sayacı kullanarak geçmişi görebilirsiniz.
+                </p>
+</div>
+<!-- Soft fade at bottom if content were to scroll -->
+<div class="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-surface-container-lowest to-transparent pointer-events-none"></div>
+</aside>
+</main>
+</body></html>
